@@ -1,0 +1,725 @@
+/* ==========================================================================
+   Silly 3D Shape Playground CSS Custom Stylesheet
+   Design Language: Glassmorphism / Sleek Cyber-Comic / HSL Neon Glow
+   ========================================================================== */
+
+/* Theme Variables & Config */
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f0a1c 0%, #070714 50%, #170d24 100%);
+    --font-heading: 'Fredoka', cursive, system-ui;
+    --font-body: 'Outfit', sans-serif;
+    
+    /* Neon Palettes */
+    --color-primary: hsl(275, 95%, 65%);
+    --color-primary-glow: hsla(275, 95%, 65%, 0.4);
+    --color-secondary: hsl(190, 100%, 50%);
+    --color-secondary-glow: hsla(190, 100%, 50%, 0.4);
+    --color-accent: hsl(330, 100%, 60%);
+    --color-accent-glow: hsla(330, 100%, 60%, 0.4);
+    
+    /* Neutrals */
+    --bg-sidebar: rgba(13, 10, 25, 0.65);
+    --bg-glass: rgba(25, 22, 45, 0.45);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --border-glass-hover: rgba(255, 255, 255, 0.2);
+    --text-main: #f3f0ff;
+    --text-muted: #a59fc4;
+    
+    --shadow-soft: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    --shadow-neon: 0 0 20px var(--color-primary-glow);
+    
+    --transition-snappy: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --transition-smooth: all 0.3s ease;
+}
+
+/* Global Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Layout Container */
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+/* Glassmorphism utility */
+.glass {
+    background: var(--bg-glass);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 380px;
+    height: calc(100vh - 30px);
+    margin: 15px;
+    background: var(--bg-sidebar);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 10;
+    transition: var(--transition-smooth);
+}
+
+.logo {
+    padding: 24px 24px 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.logo .emoji {
+    font-size: 2.2rem;
+    animation: wobble-logo 3s ease-in-out infinite;
+    display: inline-block;
+}
+
+.logo h1 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background: linear-gradient(to right, var(--color-secondary), var(--color-primary), var(--color-accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(168, 85, 247, 0.2);
+}
+
+/* Sidebar Scrollable Area */
+.sidebar-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* Scrollbar styling for sidebar */
+.sidebar-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Control Group Headers */
+.control-group h2 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 12px;
+    letter-spacing: 0.2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 1. Shape Grid Selection */
+.shape-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.shape-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    border-radius: 14px;
+    padding: 14px 10px;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition-snappy);
+}
+
+.shape-btn:hover {
+    color: var(--text-main);
+    border-color: var(--border-glass-hover);
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-2px);
+}
+
+.shape-btn.active {
+    color: #fff;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(6, 182, 212, 0.2));
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.25);
+}
+
+/* Shape Icons built in CSS */
+.shape-icon {
+    width: 28px;
+    height: 28px;
+    position: relative;
+    display: block;
+    transition: var(--transition-snappy);
+}
+
+.shape-btn.active .shape-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.cube-icon {
+    border: 2px solid var(--text-muted);
+    border-radius: 4px;
+    transform: rotate(15deg);
+}
+.shape-btn.active .cube-icon {
+    border-color: var(--color-secondary);
+}
+
+.sphere-icon {
+    border: 2px solid var(--text-muted);
+    border-radius: 50%;
+}
+.shape-btn.active .sphere-icon {
+    border-color: var(--color-secondary);
+}
+
+.torus-icon {
+    border: 5px solid var(--text-muted);
+    border-radius: 50%;
+}
+.shape-btn.active .torus-icon {
+    border-color: var(--color-secondary);
+}
+
+.knot-icon::before, .knot-icon::after {
+    content: '';
+    position: absolute;
+    border: 2px solid var(--text-muted);
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+}
+.knot-icon::before { top: 0; left: 0; }
+.knot-icon::after { bottom: 0; right: 0; }
+.shape-btn.active .knot-icon::before,
+.shape-btn.active .knot-icon::after {
+    border-color: var(--color-secondary);
+}
+
+.flag-icon {
+    border: 2px solid var(--text-muted);
+    border-radius: 2px;
+    width: 32px;
+    height: 20px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+    transform: skewY(-5deg);
+}
+.shape-btn.active .flag-icon {
+    border-color: var(--color-secondary);
+}
+
+/* 2. Face Selection Gallery & Upload */
+.face-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.meme-gallery {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.meme-btn {
+    flex: 1;
+    height: 48px;
+    font-size: 1.6rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-snappy);
+}
+
+.meme-btn:hover {
+    transform: scale(1.15) rotate(8deg);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--border-glass-hover);
+}
+
+.meme-btn.active {
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(139, 92, 246, 0.2));
+    border-color: var(--color-accent);
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.25);
+    transform: scale(1.1) rotate(-3deg);
+}
+
+/* Custom Upload Area */
+.upload-area {
+    border: 2px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    background: rgba(255, 255, 255, 0.01);
+}
+
+.upload-area:hover, .upload-area.dragover {
+    border-color: var(--color-secondary);
+    background: rgba(6, 182, 212, 0.04);
+}
+
+.file-input {
+    display: none;
+}
+
+.upload-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.upload-label:hover {
+    color: var(--text-main);
+}
+
+.upload-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--color-secondary);
+}
+
+/* 3. Toggle Toggles */
+.toggle-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 12px;
+}
+
+.toggle-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 36px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    user-select: none;
+    transition: var(--transition-smooth);
+    height: 24px;
+}
+
+.toggle-container:hover {
+    color: var(--text-main);
+}
+
+.toggle-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* Custom Checkbox Design */
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 22px;
+    width: 22px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-glass);
+    border-radius: 6px;
+    transition: var(--transition-snappy);
+}
+
+.toggle-container:hover input ~ .checkmark {
+    border-color: var(--border-glass-hover);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.toggle-container input:checked ~ .checkmark {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    border-color: transparent;
+    box-shadow: 0 0 10px var(--color-primary-glow);
+}
+
+/* Checkmark Indicator (hidden when not checked) */
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.toggle-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+/* Style the checkmark indicator */
+.toggle-container .checkmark:after {
+    left: 7px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+}
+
+/* 4. Sliders Section */
+.slider-control {
+    margin-bottom: 18px;
+}
+
+.slider-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.slider-val {
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+/* Custom HTML Input Range */
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    outline: none;
+    transition: var(--transition-smooth);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-secondary);
+    box-shadow: 0 0 10px var(--color-secondary-glow);
+    cursor: pointer;
+    transition: var(--transition-snappy);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    background: #fff;
+    box-shadow: 0 0 15px var(--color-secondary);
+}
+
+/* Sidebar Actions Bottom */
+.sidebar-actions {
+    padding: 20px 24px 24px 24px;
+    border-top: 1px solid var(--border-glass);
+    display: flex;
+    gap: 12px;
+}
+
+/* Button Classes */
+.btn {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-snappy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+    color: var(--text-muted);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+}
+
+.btn-primary {
+    flex: 1;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    color: #fff;
+    box-shadow: 0 4px 15px var(--color-primary-glow);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.5);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+/* Sparkle Effect for Silly Button */
+.btn-sparkle::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    transform: rotate(45deg);
+    transition: all 0.5s ease;
+    opacity: 0;
+}
+
+.btn-sparkle:hover::before {
+    opacity: 1;
+    transform: translate(20%, 20%) rotate(45deg);
+}
+
+/* Viewport Area */
+.viewport-area {
+    flex: 1;
+    position: relative;
+    height: 100%;
+}
+
+#canvas-container {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+}
+
+/* Canvas element styling */
+#canvas-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    cursor: grab;
+}
+#canvas-container canvas:active {
+    cursor: grabbing;
+}
+
+/* Floating Top Info Bar */
+.top-bar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    padding: 12px 24px;
+    z-index: 5;
+    pointer-events: none; /* Let clicks pass through to 3D scene */
+    text-align: center;
+    border-radius: 14px;
+}
+
+.hint-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Snapshot widget */
+.snapshot-widget {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    z-index: 5;
+}
+
+.btn-snapshot {
+    background: var(--bg-sidebar);
+    border: 1px solid var(--border-glass);
+    border-radius: 50px;
+    padding: 12px 24px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: var(--transition-snappy);
+}
+
+.btn-snapshot:hover {
+    transform: translateY(-4px) scale(1.05);
+    border-color: var(--color-secondary);
+    box-shadow: 0 8px 24px var(--color-secondary-glow);
+}
+
+.camera-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--color-secondary);
+}
+
+/* Global Floating Sound Toggle button */
+.sound-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--bg-sidebar);
+    border: 1px solid var(--border-glass);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: var(--transition-snappy);
+}
+
+.sound-toggle:hover {
+    transform: scale(1.1);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.sound-toggle svg {
+    width: 22px;
+    height: 22px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Custom keyframe animations */
+@keyframes wobble-logo {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-8deg) scale(1.05); }
+    75% { transform: rotate(8deg) scale(1.05); }
+}
+
+/* Make it look silly particle/emoji floaters */
+.silly-particle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 99;
+    font-size: 1.8rem;
+    animation: particle-float 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes particle-float {
+    0% {
+        transform: translate(0, 0) scale(0.2) rotate(0deg);
+        opacity: 1;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(1.5) rotate(var(--r));
+        opacity: 0;
+    }
+}
+
+/* Responsive Custom Layouts */
+@media (max-width: 900px) {
+    body {
+        overflow-y: auto;
+        height: auto;
+    }
+    .app-container {
+        flex-direction: column-reverse;
+        height: auto;
+        min-height: 100vh;
+    }
+    .sidebar {
+        width: calc(100% - 24px);
+        margin: 12px;
+        height: auto;
+    }
+    .viewport-area {
+        height: 60vh;
+        width: 100%;
+    }
+    #canvas-container {
+        position: relative;
+        height: 60vh;
+    }
+    .top-bar {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+    }
+    .sound-toggle {
+        top: 70px;
+        right: 10px;
+    }
+    .snapshot-widget {
+        bottom: 16px;
+        right: 16px;
+    }
+}

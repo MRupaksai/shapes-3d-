@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silly 3D Shape Playground & Memer</title>
+    <!-- Google Fonts for Modern Comic/Premium Vibe -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js & OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    <!-- Sound Effect Audio Toggle -->
+    <button class="sound-toggle" id="soundToggle" aria-label="Toggle Sound" title="Toggle Sound">
+        <!-- SVG Speaker Icon (default On) -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-on">
+            <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.063.922-2.063 2.063v4.875c0 1.141.922 2.062 2.063 2.062h1.932l4.5 4.5c.944.945 2.56.276 2.56-1.06V4.06zM17.78 9.22a.75.75 0 10-1.06 1.06L18.44 12l-1.72 1.72a.75.75 0 001.06 1.06l1.72-1.72 1.72 1.72a.75.75 0 101.06-1.06L20.56 12l1.72-1.72a.75.75 0 00-1.06-1.06l-1.72 1.72-1.72-1.72z" />
+        </svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-off hidden">
+            <path d="M13.5 4.06c0-1.336-1.616-2.005-2.56-1.06l-4.5 4.5H4.508c-1.141 0-2.063.922-2.063 2.063v4.875c0 1.141.922 2.062 2.063 2.062h1.932l4.5 4.5c.944.945 2.56.276 2.56-1.06V4.06z" />
+            <path d="M18.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM21 12c0-3.28-1.93-6.11-4.75-7.44v14.89C19.07 18.11 21 15.28 21 12z" />
+        </svg>
+    </button>
+
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <span class="emoji">🤪</span>
+                <h1>Silly3D</h1>
+            </div>
+
+            <!-- Tabs/Navigation inside Sidebar -->
+            <div class="sidebar-scroll">
+                <!-- Section 1: Choose Shape -->
+                <section class="control-group">
+                    <h2>1. Pick a Shape</h2>
+                    <div class="shape-grid">
+                        <button class="shape-btn active" data-shape="cube">
+                            <span class="shape-icon cube-icon"></span>
+                            Cube
+                        </button>
+                        <button class="shape-btn" data-shape="sphere">
+                            <span class="shape-icon sphere-icon"></span>
+                            Sphere
+                        </button>
+                        <button class="shape-btn" data-shape="torus">
+                            <span class="shape-icon torus-icon"></span>
+                            Donut
+                        </button>
+                        <button class="shape-btn" data-shape="torusknot">
+                            <span class="shape-icon knot-icon"></span>
+                            Pretzel
+                        </button>
+                        <button class="shape-btn" data-shape="flag">
+                            <span class="shape-icon flag-icon"></span>
+                            Flag
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Section 2: Choose Face / Photo -->
+                <section class="control-group">
+                    <h2>2. Pick or Upload a Face</h2>
+                    <div class="face-selection">
+                        <!-- Meme Gallery -->
+                        <div class="meme-gallery">
+                            <button class="meme-btn active" data-meme="derp" title="Derp Face">
+                                😜
+                            </button>
+                            <button class="meme-btn" data-meme="doge" title="Wow Doge">
+                                🐶
+                            </button>
+                            <button class="meme-btn" data-meme="grumpy" title="Grumpy Cat">
+                                😾
+                            </button>
+                            <button class="meme-btn" data-meme="screaming" title="Screaming Face">
+                                😱
+                            </button>
+                            <button class="meme-btn" data-meme="alien" title="Alien">
+                                👽
+                            </button>
+                        </div>
+                        
+                        <!-- File Upload -->
+                        <div class="upload-area" id="dropZone">
+                            <input type="file" id="imageLoader" accept="image/*" class="file-input">
+                            <label for="imageLoader" class="upload-label">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="upload-icon">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span>Upload Your Face!</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Accessories -->
+                <section class="control-group">
+                    <h2>3. Dress It Up</h2>
+                    <div class="toggle-grid">
+                        <label class="toggle-container">
+                            <input type="checkbox" id="toggleGoogly" checked>
+                            <span class="checkmark"></span>
+                            👀 Googly Eyes
+                        </label>
+                        
+                        <label class="toggle-container">
+                            <input type="checkbox" id="togglePartyHat">
+                            <span class="checkmark"></span>
+                            🎉 Party Hat
+                        </label>
+
+                        <label class="toggle-container">
+                            <input type="checkbox" id="toggleMustache">
+                            <span class="checkmark"></span>
+                            👨 Mustache
+                        </label>
+
+                        <label class="toggle-container">
+                            <input type="checkbox" id="toggleGlasses">
+                            <span class="checkmark"></span>
+                            🕶️ Sunglasses
+                        </label>
+                        
+                        <label class="toggle-container">
+                            <input type="checkbox" id="toggleClownNose">
+                            <span class="checkmark"></span>
+                            🔴 Clown Nose
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Section 4: Wobbles & Squish (Sliders) -->
+                <section class="control-group">
+                    <h2>4. Physics & Silliness</h2>
+                    
+                    <div class="slider-control">
+                        <div class="slider-header">
+                            <span>Wiggle Speed</span>
+                            <span class="slider-val" id="valWiggle">2.0</span>
+                        </div>
+                        <input type="range" id="sliderWiggle" min="0" max="10" step="0.1" value="2.0">
+                    </div>
+
+                    <div class="slider-control">
+                        <div class="slider-header">
+                            <span>Squish / Elasticity</span>
+                            <span class="slider-val" id="valSquish">0.5</span>
+                        </div>
+                        <input type="range" id="sliderSquish" min="0" max="2" step="0.1" value="0.5">
+                    </div>
+
+                    <div class="slider-control">
+                        <div class="slider-header">
+                            <span>Spin Speed</span>
+                            <span class="slider-val" id="valSpin">1.0</span>
+                        </div>
+                        <input type="range" id="sliderSpin" min="0" max="5" step="0.1" value="1.0">
+                    </div>
+
+                    <div class="slider-control">
+                        <div class="slider-header">
+                            <span>Bounciness</span>
+                            <span class="slider-val" id="valBounce">3.0</span>
+                        </div>
+                        <input type="range" id="sliderBounce" min="0" max="10" step="0.1" value="3.0">
+                    </div>
+                </section>
+            </div>
+
+            <!-- Footer Buttons inside Sidebar -->
+            <div class="sidebar-actions">
+                <button class="btn btn-secondary" id="resetBtn">Reset</button>
+                <button class="btn btn-primary btn-sparkle" id="sillyBtn">
+                    <span>MAKE IT SILLY!</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Viewport Area -->
+        <main class="viewport-area">
+            <!-- Floating Top Bar -->
+            <header class="top-bar glass">
+                <div class="hint-text">
+                    🖱️ Click & Drag to Rotate | Wheel to Zoom | Click the shape to squeeze it!
+                </div>
+            </header>
+
+            <!-- 3D Canvas Container -->
+            <div id="canvas-container">
+                <!-- Three.js Canvas will be inserted here dynamically -->
+            </div>
+
+            <!-- Floating Snapshot Widget -->
+            <div class="snapshot-widget">
+                <button class="btn-snapshot" id="snapshotBtn" title="Take a Photo of your Creation">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="camera-icon">
+                        <path d="M12 9a3.75 3.75 0 100 7.5A3.75 3.75 0 0012 9z" />
+                        <path fill-rule="evenodd" d="M9.344 3.071a2.25 2.25 0 012.234-1.22l2.844.242a2.25 2.25 0 012.234 1.22l.532 1.064h4.062a2.25 2.25 0 012.25 2.25v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.407a2.25 2.25 0 012.25-2.25h4.063l.532-1.064zM12 7.5a5.25 5.25 0 100 10.5 5.25 5.25 0 000-10.5z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Snapshot</span>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script loading -->
+    <script src="app.js"></script>
+</body>
+</html>
